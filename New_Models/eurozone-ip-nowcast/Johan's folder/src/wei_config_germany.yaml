@@ -1,0 +1,327 @@
+﻿# =============================================================================
+# GERMANY WEEKLY ECONOMIC INDEX CONFIGURATION
+# =============================================================================
+# Weekly factor model configuration for German IP nowcasting.
+# Mirrors the Eurozone wei_config.yaml structure but targets German IP.
+#
+# Key differences from Eurozone:
+# - Target series: DE_IP (German IP MoM)
+# - Removed: EZ_IP, FR_IP, IT_IP, ES_IP
+# - Focus: Germany-specific indicators + European proxies
+# =============================================================================
+
+paths:
+  raw_dir: data/raw
+  weekly_dir: data/weekly
+  output_dir: output/germany
+  logs_dir: logs
+  main_config_path: config_germany.yaml
+
+weekly:
+  week_ending: SUN
+  weekly_agg: mean
+  monthly_agg: mean
+  monthly_observation: release_week  # release_week|last_week
+  monthly_mom_method: mom_diff  # log|mom_pct|mom_diff
+  mom_method: approx_pct  # approx_log|approx_pct|step|interpolate
+  interpolation: time
+  panel_start: 2008-01-01
+  use_fixed_params: true
+  fixed_params_path: output/germany/fixed_model_params_germany.json
+  zscore:
+    method: full  # full|rolling
+    window: 104
+    min_periods: 52
+  factor_controls:
+    coverage_penalty: none  # none|sqrt|linear
+    inertia_rho: 0.3  # Allow faster response to new information
+    safety_guard:
+      method: innovation_gain
+      tau: 0.05
+  scaling:
+    method: moment_match  # ols|moment_match - moment_match ensures output has same std as target
+  save_panel: true
+  panel_path: data/weekly/weekly_panel_germany.csv
+
+# =============================================================================
+# TARGET METHODOLOGY (CRITICAL)
+# =============================================================================
+# Per the audit decision rule, latent targets (Henderson-filtered, UC-smoothed)
+# are NOT admissible for training because:
+#   - Condition (2) VIOLATED: Target is not constructed in true vintage time
+#   - Condition (4) VIOLATED: No versioned storage of real-time filtered states
+#
+# CORRECT METHODOLOGY:
+#   - Training target: First-release (or raw) German IP MoM
+#   - Post-processing: Henderson/UC smoothing applied AFTER nowcast (visualization only)
+#   - Evaluation: Against first-release German IP MoM, NOT smoothed targets
+# =============================================================================
+
+target_methodology:
+  training_target: first_release_mom  # first_release_mom|raw_mom (NOT latent)
+  evaluation_target: first_release_mom
+  postprocessing_smoothing: henderson  # Applied AFTER nowcast for visualization
+  vintage_mode: pseudo_realtime  # Until vintage infrastructure is complete
+
+# DEPRECATED: Do NOT use for training targets. POST-PROCESSING ONLY.
+latent_target:
+  deprecated_warning: "This section is for POST-PROCESSING visualization only. Do NOT use for training."
+  include_cycle: true
+  include_cycle_in_state: false
+  state_estimate: filtered
+  measurement_error_scale: 2.0
+  level_variance_scale: 0.2
+  trend_variance_scale: 1.0
+  cycle_variance_scale: 0.2
+
+release_lags:
+  enabled: true
+  default_lag_days: 0
+  series:
+    TRUCK_TOLL: 7
+    S1SIDE_A12TI_MA22: 0
+    DE_PMI_NEW_ORDERS: 0  # Merged Flash/Final - timing handled in preprocessing
+    DE_IP: 38  # German IP release lag (~38 days after month-end)
+    TTF_GAS: 0
+    GERMAN_WEI: 7  # Bundesbank WEI published with 1-week lag
+    BALTIC_DRY: 0
+    BRENT_OIL: 0
+    EURO_STOXX: 0
+
+index:
+  method: dfm  # dfm|pca_em|pca_complete
+  n_factors: 1
+  em_max_iter: 100
+  em_tol: 1e-4
+  dfm:
+    k_factors: 1
+    factor_order: 2
+    error_cov_type: diagonal
+    maxiter: 200
+    min_obs: 6
+
+scaling:
+  use_main_config: true
+  target_series: DE_IP
+  target_transform: qar  # QAR = annualized 3-month change (NOT MoM!)
+  sample_start: 2008-01-01
+  sample_end: null
+  align_method: step  # step|interpolate
+  method: moment  # regression|moment
+  factor_monthly_agg: mean
+
+quarterly:
+  window_weeks: 13
+
+weekly_qar:
+  target_definition: qar_pct  # qar_pct|qar_log
+  pmi_mode: change_3m  # change_3m|level|none
+  bridge_lags_weeks: [4, 8]
+  bridge_min_train_obs: 52
+  fallback_release_lag_days: 38  # German IP release lag
+  target_release_lag_days: 0
+
+output:
+  index_path: output/germany/weekly_industrial_index_germany.csv
+  plot_path: output/germany/weekly_index_vs_de_ip.png
+  include_contributions: false
+  save_diagnostics: true
+  diagnostics_plot_path: output/germany/weekly_transformed_series_germany.png
+  provenance_path: output/germany/weekly_provenance_germany.csv
+
+realtime:
+  default_mode: pseudo_realtime
+  backtest_mode: true_realtime
+  on_missing_vintage: skip
+  csv_fallback_series:
+    - TRUCK_TOLL
+    - TTF_GAS
+    - S1SIDE_A12TI_MA22
+    - DE_PMI_NEW_ORDERS
+    - GERMAN_WEI
+    - BALTIC_DRY
+    - BRENT_OIL
+    - EURO_STOXX
+
+dashboard:
+  data_path: output/germany/germany_dashboard_data.json
+  metrics_window_months: 12
+  metrics_min_periods: 6
+  nowcast_backtest_months: 3
+  nowcast_asof_offset_days: 15
+  monthly_bridge_min_train_obs: 24
+  quarterly_bridge_min_train_obs: 12
+  monthly_metrics_window: 12
+  monthly_metrics_min_periods: 6
+  monthly_history_mode: fit  # fit|backtest
+  monthly_history_start: 2008-01-01
+  monthly_history_months: 36
+  monthly_history_dfm_mode: reestimate  # reestimate|fixed_params
+  dfm_backtest_maxiter: 30
+  weekly_backtest_enabled: false
+  weekly_backtest_months: 12
+  weekly_backtest_asof_offset_days: 15
+
+# =============================================================================
+# SERIES DEFINITIONS FOR GERMANY MODEL
+# =============================================================================
+# Indicator        | Frequency | Release Lag | Economic Rationale
+# -----------------|-----------|-------------|--------------------------------------------
+# GERMAN_WEI       | Weekly    | 7 days      | Bundesbank WEI - leading German composite
+# TRUCK_TOLL       | Daily     | 7 days      | German freight activity (coincident)
+# DE_PMI_NEW_ORDERS| Weekly    | 0 days      | German PMI New Orders (Flash->Final merged)
+# TTF_GAS          | Daily     | 0 days      | Energy costs (affects German industry)
+# S1SIDE           | Daily     | 0 days      | European industrial sentiment
+#
+# PMI HANDLING (Professional Institutional Standard):
+# - Flash PMI used until Final PMI is released
+# - Final PMI replaces Flash (no double-counting)
+# - Transformed to deviation from neutral (PMI - 50)
+# - Weekly file: de_pmi_new_orders_weekly.csv (pre-processed)
+# =============================================================================
+
+# =============================================================================
+# SERIES DEFINITIONS FOR GERMANY QAR MODEL
+# =============================================================================
+# ALL inputs transformed to QAR-coherent units (13-week annualized change)
+# before standardization and factor extraction.
+#
+# Transform types:
+#   - qar + qar_type: level â†’ 13-week annualized change: ((L/L_13)^4 - 1)*100
+#   - qar + qar_type: diffusion â†’ 13-week rolling mean (for PMI-like indices)
+#   - qar + qar_type: wei â†’ same as level (for composite indices)
+# =============================================================================
+
+series:
+  TRUCK_TOLL:
+    file: "tolls_feb.csv"
+    date_col: date
+    value_col: value
+    frequency: daily
+    transform: qar  # Transform to 13-week annualized change
+    qar_type: level  # This is a level index
+    use: true
+    dayfirst: true
+  
+  TTF_GAS:
+    file: ttf_gas_prices.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    transform: qar  # Transform to 13-week annualized change
+    qar_type: level  # Price level
+    use: true
+    dayfirst: true
+  
+  S1SIDE_A12TI_MA22:
+    file: s1side_a12ti_raw.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    transform: qar  # Transform to 13-week annualized change
+    qar_type: level  # Sentiment index level
+    use: true
+    dayfirst: true
+    # Exclude Dec 26, 2013 - Jan 1, 2014 anomaly (data error/holiday artifact)
+    exclude_dates:
+      - start: "2013-12-26"
+        end: "2014-01-01"
+  
+  # German PMI New Orders (Flash->Final merged, deviation from 50)
+  # See scripts/preprocess_germany_pmi.py for preprocessing details
+  # NOTE: PMI is a diffusion index, so we use 13-week rolling mean
+  DE_PMI_NEW_ORDERS:
+    file: de_pmi_new_orders_weekly.csv
+    date_col: date
+    value_col: value
+    frequency: weekly
+    transform: qar
+    qar_type: diffusion  # Diffusion index - use 13-week rolling mean
+    qar_diffusion_method: rolling_mean
+    use: true
+    use_weekly: true
+    use_quarterly: true
+    quarterly_type: level
+    # Downweight PMI to prevent it from dominating the factor
+    idiosyncratic_variance_multiplier: 10.0
+  
+  GERMAN_WEI:
+    file: german_wei_weekly.csv
+    date_col: date
+    value_col: value
+    frequency: weekly
+    transform: qar  # Transform to 13-week annualized change
+    qar_type: wei  # Composite index - treat as level
+    use: true
+    use_weekly: true
+    use_quarterly: true
+    quarterly_type: level
+    idiosyncratic_variance_multiplier: 5.0
+    dayfirst: true
+  
+  # =============================================================================
+  # DATASTREAM TRADE/MARKET INDICATORS
+  # =============================================================================
+  BALTIC_DRY:
+    file: datastream_bdi.csv
+    date_col: date
+    value_col: BDI
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    transform: qar  # Transform to 13-week annualized change
+    qar_type: level  # Index level
+    use: false  # Removed: low correlation (0.096) with German IP
+    use_weekly: false
+    dayfirst: false
+    use_quarterly: false
+    quarterly_type: level
+    quarterly_include_change: true
+  
+  BRENT_OIL:
+    file: datastream_oilbren.csv
+    date_col: date
+    value_col: OILBREN
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    transform: qar
+    qar_type: level  # Price level
+    use: false  # Testing Euro Stoxx only
+    use_weekly: false
+    dayfirst: false
+    use_quarterly: false
+    quarterly_type: level
+    quarterly_include_change: true
+  
+  EURO_STOXX:
+    file: datastream_djes50i.csv
+    date_col: date
+    value_col: DJES50I
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    transform: qar
+    qar_type: level  # Index level
+    use: false  # Tested: degrades model (corr 0.504â†’0.355)
+    use_weekly: false
+    dayfirst: false
+    use_quarterly: false
+    quarterly_type: level
+    quarterly_include_change: true
+  
+  # TARGET SERIES (for reference - loaded separately)
+  # Target is also in QAR units: ((Y_m / Y_{m-3})^4 - 1) * 100
+  DE_IP:
+    file: german_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar  # Target also in QAR units
+    monthly_observation: last_week
+    use: false  # Not used as input - this IS the target
+

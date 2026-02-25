@@ -1,0 +1,36 @@
+﻿# =============================================================================
+# RELEASE CALENDAR - Days after month-end until data release
+# =============================================================================
+# These values represent the typical number of days after month-end
+# when each indicator is released.
+#
+# Negative values indicate release BEFORE month-end (e.g., flash PMI)
+# =============================================================================
+
+# Industrial Production
+EZ_IP: 45                  # Eurozone IP - ~45 days after month-end
+DE_IP: 38                  # German IP - ~38 days (7 days before EZ_IP)
+FR_IP: 38                  # French IP - ~38 days
+IT_IP: 38                  # Italian IP - ~38 days  
+ES_IP: 38                  # Spanish IP - ~38 days
+
+# PMI Indicators
+PMI_FLASH: 23              # Flash PMI composite
+PMI_FINAL: 30              # Final PMI reading
+PMI_NEW_ORDERS: 1          # Final PMI new orders (1st business day)
+PMI_FLASH_NEW_ORDERS: -7   # Flash PMI new orders (~7 days before month-end)
+PMI_OUTPUT: 1              # PMI output component
+
+# Sentiment Indicators
+ESI: 30                    # Economic Sentiment Indicator - end of month
+
+# High-Frequency Indicators
+TRUCK_TOLL: 7              # German truck toll - ~7 days
+ELECTRICITY: 2             # Electricity demand - ~2 days
+METALS_PRICES: 1           # Base metals prices - next day
+S1SIDE_A12TI_MA22: 0       # European industrial sentiment - same day
+TTF_GAS: 0                 # TTF gas prices - same day
+
+# German-Specific Indicators  
+GERMAN_WEI: 0              # Bundesbank Weekly Economic Index - immediate
+FACTORY_ORDERS_DE: 35      # German factory orders - ~35 days

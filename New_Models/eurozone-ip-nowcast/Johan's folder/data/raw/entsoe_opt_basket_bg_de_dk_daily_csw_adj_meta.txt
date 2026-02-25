@@ -1,0 +1,5 @@
+ENTSOE optimal basket for EZ GRS Q/Q
+Construction: country-level CSW adjusted daily series (BG, DE, DK), then arithmetic aggregation of normalized country levels.
+Optimization objective: maximize OOS (2023+) GRS near-term correlation and minimize near-term RMSE versus baseline.
+Selected by exhaustive subset search over {BG, DE, SI, DK, SK} and aggregation variants.
+Best config: basket_arith_BG_DE_DK (no bad-window masking).

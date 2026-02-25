@@ -1,0 +1,22 @@
+{
+  "AdditionalResponses": null,
+  "DataTypeNames": null,
+  "DataTypeValues": [
+    {
+      "DataType": "",
+      "SymbolValues": [
+        {
+          "Currency": "U$",
+          "Symbol": "OILBREN",
+          "Type": 5,
+          "Value": 93.82
+        }
+      ]
+    }
+  ],
+  "Dates": [
+    "/Date(1199145600000+0000)/"
+  ],
+  "SymbolNames": null,
+  "Tag": null
+}

@@ -1,0 +1,72 @@
+{
+  "generated_utc": "2026-02-18T15:08:06.069805+00:00",
+  "input_country_daily": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_country.csv",
+  "excluded_countries": [
+    "GB",
+    "IE",
+    "UA",
+    "MT",
+    "TR"
+  ],
+  "output_files": {
+    "filtered_aggregate": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_aggregate_filtered.csv",
+    "adjusted_aggregate": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_aggregate_adjusted.csv"
+  },
+  "range": {
+    "start_date": "2014-10-19",
+    "end_date": "2026-02-18",
+    "n_days": 4141
+  },
+  "coverage": {
+    "min_countries_reporting": 1,
+    "max_countries_reporting": 33
+  },
+  "weather_proxy": {
+    "source": "Open-Meteo archive daily mean temperature",
+    "top_n_countries_by_recent_load": 20,
+    "used_locations": [
+      {
+        "country": "DE",
+        "city": "Berlin",
+        "weight": 0.17830613412889118
+      },
+      {
+        "country": "GR",
+        "city": "Athens",
+        "weight": 0.01911095883779618
+      },
+      {
+        "country": "HU",
+        "city": "Budapest",
+        "weight": 0.01662299210901932
+      },
+      {
+        "country": "DK",
+        "city": "Copenhagen",
+        "weight": 0.014906552765612239
+      },
+      {
+        "country": "BG",
+        "city": "Sofia",
+        "weight": 0.014528705247594878
+      },
+      {
+        "country": "RS",
+        "city": "Belgrade",
+        "weight": 0.013029892086032146
+      }
+    ]
+  },
+  "adjustment_model": {
+    "target": "log(total_load_mwh)",
+    "features": [
+      "Stage 1 weather: trend + HDD(18C) + CDD(22C)",
+      "Stage 2 calendar-seasonal: MSTL periods (7, 365)"
+    ],
+    "method": "Two-stage adjustment (OLS weather + MSTL seasonal/calendar), preserving mean level"
+  },
+  "notes": [
+    "This is a model-based calendar-seasonal-weather adjustment, not official X13/TRAMO-SEATS.",
+    "For production nowcast usage, consider dropping same-day partial data (use t-1 close)."
+  ]
+}

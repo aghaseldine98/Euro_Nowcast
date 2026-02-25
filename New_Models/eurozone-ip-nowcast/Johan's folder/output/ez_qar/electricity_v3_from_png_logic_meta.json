@@ -1,0 +1,9 @@
+{
+  "source": "C:\\Users\\alexa\\Documents\\Euro Data\\Eur_Elec_Load.csv",
+  "output_weekly": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_electricity_v3_from_png_logic_weekly.csv",
+  "output_daily": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_electricity_v3_from_png_logic_daily.csv",
+  "start_weekly": "2015-02-13",
+  "end_weekly": "2025-02-21",
+  "n_weekly": 524,
+  "extra_sa_gaps_not_in_raw": 0
+}

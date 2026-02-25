@@ -1,0 +1,251 @@
+﻿dashboard:
+  data_path: output/germany/germany_dashboard_data.json
+  dfm_backtest_maxiter: 30
+  metrics_min_periods: 6
+  metrics_window_months: 12
+  monthly_bridge_min_train_obs: 24
+  monthly_history_dfm_mode: reestimate
+  monthly_history_mode: fit
+  monthly_history_months: 36
+  monthly_history_start: 2008-01-01
+  monthly_metrics_min_periods: 6
+  monthly_metrics_window: 12
+  nowcast_asof_offset_days: 15
+  nowcast_backtest_months: 3
+  quarterly_bridge_min_train_obs: 12
+  weekly_backtest_asof_offset_days: 15
+  weekly_backtest_enabled: false
+  weekly_backtest_months: 12
+index:
+  dfm:
+    error_cov_type: diagonal
+    factor_order: 2
+    k_factors: 1
+    maxiter: 200
+    min_obs: 6
+  em_max_iter: 100
+  em_tol: 1e-4
+  method: dfm
+  n_factors: 1
+latent_target:
+  cycle_variance_scale: 0.2
+  deprecated_warning: This section is for POST-PROCESSING visualization only. Do NOT
+    use for training.
+  include_cycle: true
+  include_cycle_in_state: false
+  level_variance_scale: 0.2
+  measurement_error_scale: 2.0
+  state_estimate: filtered
+  trend_variance_scale: 1.0
+output:
+  diagnostics_plot_path: output/germany/weekly_mom_transformed_series_germany.png
+  include_contributions: false
+  index_path: output/germany/weekly_mom_index_germany.csv
+  plot_path: output/germany/weekly_mom_index_vs_de_ip.png
+  provenance_path: output/germany/weekly_mom_provenance_germany.csv
+  save_diagnostics: true
+paths:
+  logs_dir: logs
+  main_config_path: config_germany.yaml
+  output_dir: output/germany
+  raw_dir: data/raw
+  weekly_dir: data/weekly
+quarterly:
+  window_weeks: 13
+realtime:
+  backtest_mode: true_realtime
+  csv_fallback_series:
+  - TRUCK_TOLL
+  - TTF_GAS
+  - S1SIDE_A12TI_MA22
+  - DE_PMI_NEW_ORDERS
+  - GERMAN_WEI
+  - BALTIC_DRY
+  - BRENT_OIL
+  - EURO_STOXX
+  default_mode: pseudo_realtime
+  on_missing_vintage: skip
+release_lags:
+  default_lag_days: 0
+  enabled: true
+  series:
+    BALTIC_DRY: 0
+    BRENT_OIL: 0
+    DE_IP: 38
+    DE_PMI_NEW_ORDERS: 0
+    EURO_STOXX: 0
+    GERMAN_WEI: 0
+    S1SIDE_A12TI_MA22: -7
+    TRUCK_TOLL: 0
+    TTF_GAS: 0
+scaling:
+  align_method: step
+  factor_monthly_agg: mean
+  method: moment
+  sample_end: null
+  sample_start: 2008-01-01
+  target_series: DE_IP
+  target_transform: mom_pct
+  use_main_config: true
+series:
+  BALTIC_DRY:
+    date_col: date
+    dayfirst: false
+    file: datastream_bdi.csv
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    quarterly_include_change: true
+    quarterly_type: level
+    rolling_min_periods: 22
+    rolling_window: 22
+    transform: mom
+    use: false
+    use_quarterly: false
+    use_weekly: false
+    value_col: BDI
+  BRENT_OIL:
+    date_col: date
+    dayfirst: false
+    file: datastream_oilbren.csv
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    quarterly_include_change: true
+    quarterly_type: level
+    rolling_min_periods: 22
+    rolling_window: 22
+    transform: mom
+    use: false
+    use_quarterly: false
+    use_weekly: false
+    value_col: OILBREN
+  DE_IP:
+    date_col: date
+    file: german_ip_sa.csv
+    frequency: monthly
+    monthly_observation: last_week
+    transform: mom_pct
+    use: false
+    value_col: value
+  DE_PMI_NEW_ORDERS:
+    date_col: date
+    file: de_pmi_new_orders_weekly.csv
+    frequency: weekly
+    idiosyncratic_variance_multiplier: 10.0
+    mom_diffusion_method: rolling_mean
+    mom_lookback_weeks: 4
+    mom_type: diffusion
+    quarterly_type: level
+    transform: mom
+    use: true
+    use_quarterly: true
+    use_weekly: true
+    value_col: value
+  EURO_STOXX:
+    date_col: date
+    dayfirst: false
+    file: datastream_djes50i.csv
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    quarterly_include_change: true
+    quarterly_type: level
+    rolling_min_periods: 22
+    rolling_window: 22
+    transform: mom
+    use: false
+    use_quarterly: false
+    use_weekly: false
+    value_col: DJES50I
+  GERMAN_WEI:
+    date_col: date
+    dayfirst: true
+    file: german_wei_weekly.csv
+    frequency: weekly
+    idiosyncratic_variance_multiplier: 5.0
+    mom_lookback_weeks: 4
+    mom_type: wei
+    quarterly_type: level
+    transform: mom
+    use: true
+    use_quarterly: true
+    use_weekly: true
+    value_col: value
+  S1SIDE_A12TI_MA22:
+    date_col: date
+    dayfirst: true
+    exclude_dates:
+    - end: '2014-01-01'
+      start: '2013-12-26'
+    file: s1side_a12ti_raw.csv
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    rolling_min_periods: 22
+    rolling_window: 22
+    transform: mom
+    use: true
+    value_col: value
+  TRUCK_TOLL:
+    date_col: date
+    dayfirst: true
+    file: "tolls_feb.csv"
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    transform: mom
+    use: true
+    value_col: value
+  TTF_GAS:
+    date_col: date
+    dayfirst: true
+    file: ttf_gas_prices.csv
+    frequency: daily
+    mom_lookback_weeks: 4
+    mom_type: level
+    rolling_min_periods: 22
+    rolling_window: 22
+    transform: mom
+    use: true
+    value_col: value
+target_methodology:
+  evaluation_target: first_release_mom
+  postprocessing_smoothing: henderson
+  training_target: first_release_mom
+  vintage_mode: pseudo_realtime
+weekly:
+  factor_controls:
+    coverage_penalty: none
+    inertia_rho: 0.3
+    safety_guard:
+      method: innovation_gain
+      tau: 0.05
+  fixed_params_path: output/germany/fixed_model_params_germany_mom.json
+  interpolation: time
+  mom_method: approx_pct
+  monthly_agg: mean
+  monthly_mom_method: mom_diff
+  monthly_observation: release_week
+  panel_path: data/weekly/weekly_panel_germany_mom.csv
+  panel_start: 2008-01-01
+  save_panel: true
+  scaling:
+    method: moment_match
+  use_fixed_params: true
+  week_ending: SUN
+  weekly_agg: mean
+  zscore:
+    method: full
+    min_periods: 52
+    window: 104
+weekly_qar:
+  bridge_lags_weeks:
+  - 4
+  - 8
+  bridge_min_train_obs: 52
+  fallback_release_lag_days: 38
+  pmi_mode: change_3m
+  target_definition: qar_pct
+  target_release_lag_days: 0
+

@@ -1,0 +1,80 @@
+{
+  "generated_utc": "2026-02-18T15:22:06.144015+00:00",
+  "input_file": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_country.csv",
+  "core_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IT",
+    "LV",
+    "ME",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "weights": {
+    "AT": 0.02276347475453505,
+    "BE": 0.031086241082058225,
+    "BG": 0.014325535805179812,
+    "CH": 0.023692659939944183,
+    "CZ": 0.023855743452812963,
+    "DE": 0.179822744147431,
+    "DK": 0.014192225528778267,
+    "EE": 0.003095923043057508,
+    "ES": 0.0896593486903548,
+    "FI": 0.03167341049991048,
+    "FR": 0.16657810097486558,
+    "GR": 0.019187520094089302,
+    "HR": 0.006940759103290141,
+    "HU": 0.01664821280312267,
+    "IT": 0.10759856976346045,
+    "LV": 0.0026504352334839275,
+    "ME": 0.001158284362664419,
+    "NL": 0.04416854279511789,
+    "NO": 0.05280253300823672,
+    "PL": 0.06311491757419277,
+    "PT": 0.02007436881611678,
+    "SE": 0.050665289385204273,
+    "SI": 0.004807201089860864,
+    "SK": 0.009437958052231826
+  },
+  "baseline_window": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+  },
+  "min_coverage_share": 0.6,
+  "daily_range": {
+    "start": "2014-12-31",
+    "end": "2026-02-17",
+    "n_days": 4067
+  },
+  "weekly_range": {
+    "start": "2014-12-29",
+    "end": "2026-02-22",
+    "n_weeks": 582
+  },
+  "output_files": {
+    "daily": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_daily.csv",
+    "weekly": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_weekly.csv",
+    "meta": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_meta.json"
+  },
+  "notes": [
+    "Frequency of output is daily/weekly; source API is sub-daily intervals aggregated up.",
+    "Coverage-adjusted level rescales by weighted country coverage to reduce composition breaks."
+  ]
+}

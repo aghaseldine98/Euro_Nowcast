@@ -1,0 +1,248 @@
+{
+  "source": {
+    "provider": "European Network of Transmission System Operators for Electricity",
+    "dataset": "Actual total load, daily",
+    "series_endpoint": "https://api.db.nomics.world/v22/series/ENTSOE/ATL",
+    "dataset_page": "https://api.db.nomics.world/v22/datasets/ENTSOE/ATL"
+  },
+  "fetched_utc": "2026-02-18T11:42:38.607077+00:00",
+  "filters": {
+    "countries": "ALL_AVAILABLE"
+  },
+  "panel_summary": {
+    "n_rows": 130343,
+    "n_countries": 36,
+    "start_date": "2014-10-20",
+    "end_date": "2025-10-30"
+  },
+  "aggregate_summary": {
+    "n_rows": 4012,
+    "start_date": "2014-10-20",
+    "end_date": "2025-10-30",
+    "min_countries_reporting": 1,
+    "max_countries_reporting": 35
+  },
+  "country_coverage": [
+    {
+      "country": "AL",
+      "start_date": "2015-01-05",
+      "end_date": "2025-10-30",
+      "n_obs": 1711
+    },
+    {
+      "country": "AT",
+      "start_date": "2014-12-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3968
+    },
+    {
+      "country": "BA",
+      "start_date": "2017-03-01",
+      "end_date": "2025-10-22",
+      "n_obs": 2961
+    },
+    {
+      "country": "BE",
+      "start_date": "2014-11-25",
+      "end_date": "2025-10-22",
+      "n_obs": 3969
+    },
+    {
+      "country": "BG",
+      "start_date": "2015-01-01",
+      "end_date": "2025-10-22",
+      "n_obs": 3936
+    },
+    {
+      "country": "CH",
+      "start_date": "2014-10-24",
+      "end_date": "2025-10-22",
+      "n_obs": 3935
+    },
+    {
+      "country": "CY",
+      "start_date": "2016-09-22",
+      "end_date": "2025-10-22",
+      "n_obs": 2267
+    },
+    {
+      "country": "CZ",
+      "start_date": "2014-12-27",
+      "end_date": "2025-10-22",
+      "n_obs": 3937
+    },
+    {
+      "country": "DE",
+      "start_date": "2015-01-01",
+      "end_date": "2025-10-22",
+      "n_obs": 3938
+    },
+    {
+      "country": "DK",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3933
+    },
+    {
+      "country": "EE",
+      "start_date": "2014-12-16",
+      "end_date": "2025-10-22",
+      "n_obs": 3954
+    },
+    {
+      "country": "ES",
+      "start_date": "2014-12-20",
+      "end_date": "2025-10-22",
+      "n_obs": 3949
+    },
+    {
+      "country": "FI",
+      "start_date": "2014-12-20",
+      "end_date": "2025-10-22",
+      "n_obs": 3950
+    },
+    {
+      "country": "FR",
+      "start_date": "2014-12-16",
+      "end_date": "2025-10-22",
+      "n_obs": 3951
+    },
+    {
+      "country": "GB",
+      "start_date": "2014-12-23",
+      "end_date": "2021-06-13",
+      "n_obs": 2361
+    },
+    {
+      "country": "GR",
+      "start_date": "2014-12-30",
+      "end_date": "2025-10-22",
+      "n_obs": 3940
+    },
+    {
+      "country": "HR",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3936
+    },
+    {
+      "country": "HU",
+      "start_date": "2014-12-23",
+      "end_date": "2025-10-22",
+      "n_obs": 3947
+    },
+    {
+      "country": "IE",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3509
+    },
+    {
+      "country": "IT",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-21",
+      "n_obs": 3933
+    },
+    {
+      "country": "LT",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3933
+    },
+    {
+      "country": "LU",
+      "start_date": "2014-12-17",
+      "end_date": "2025-10-22",
+      "n_obs": 3914
+    },
+    {
+      "country": "LV",
+      "start_date": "2014-12-23",
+      "end_date": "2025-10-22",
+      "n_obs": 3947
+    },
+    {
+      "country": "MD",
+      "start_date": "2020-01-11",
+      "end_date": "2025-10-22",
+      "n_obs": 2095
+    },
+    {
+      "country": "ME",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3928
+    },
+    {
+      "country": "MK",
+      "start_date": "2015-01-16",
+      "end_date": "2025-10-20",
+      "n_obs": 3548
+    },
+    {
+      "country": "NL",
+      "start_date": "2014-10-20",
+      "end_date": "2025-10-22",
+      "n_obs": 4011
+    },
+    {
+      "country": "NO",
+      "start_date": "2014-12-15",
+      "end_date": "2025-10-22",
+      "n_obs": 3947
+    },
+    {
+      "country": "PL",
+      "start_date": "2015-01-01",
+      "end_date": "2025-10-22",
+      "n_obs": 3935
+    },
+    {
+      "country": "PT",
+      "start_date": "2014-12-09",
+      "end_date": "2025-10-22",
+      "n_obs": 3957
+    },
+    {
+      "country": "RO",
+      "start_date": "2015-01-06",
+      "end_date": "2025-10-22",
+      "n_obs": 3931
+    },
+    {
+      "country": "RS",
+      "start_date": "2015-01-03",
+      "end_date": "2025-10-22",
+      "n_obs": 3897
+    },
+    {
+      "country": "SE",
+      "start_date": "2015-01-02",
+      "end_date": "2025-10-22",
+      "n_obs": 3931
+    },
+    {
+      "country": "SI",
+      "start_date": "2014-12-31",
+      "end_date": "2025-10-22",
+      "n_obs": 3935
+    },
+    {
+      "country": "SK",
+      "start_date": "2014-12-19",
+      "end_date": "2025-10-22",
+      "n_obs": 3947
+    },
+    {
+      "country": "UA",
+      "start_date": "2017-09-24",
+      "end_date": "2022-02-24",
+      "n_obs": 1502
+    }
+  ],
+  "notes": [
+    "load_value is kept in source units from ENTSOE/ATL (via DBnomics).",
+    "Daily aggregate is a raw sum over available reporting countries per date.",
+    "n_countries_reporting allows monitoring composition changes through time."
+  ]
+}

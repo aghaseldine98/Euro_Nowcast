@@ -1,0 +1,22 @@
+{
+  "source": "C:\\Users\\alexa\\Documents\\Euro Data\\Ger_Grid_Load_Feb_2026.csv",
+  "weekly_level_csv": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_gridload_v3_weekly_level_feb2026.csv",
+  "weekly_qoq_csv": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_gridload_v3_weekly_qoq13w_feb2026.csv",
+  "daily_csv": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_gridload_v3_daily_feb2026.csv",
+  "daily_range": [
+    "2015-02-02",
+    "2026-02-18"
+  ],
+  "weekly_level_range": [
+    "2015-02-13",
+    "2026-02-20"
+  ],
+  "weekly_qoq_range": [
+    "2015-05-15",
+    "2026-02-20"
+  ],
+  "n_daily": 4035,
+  "n_weekly_level": 576,
+  "n_weekly_qoq": 563,
+  "extra_sa_gaps_not_in_raw": 0
+}

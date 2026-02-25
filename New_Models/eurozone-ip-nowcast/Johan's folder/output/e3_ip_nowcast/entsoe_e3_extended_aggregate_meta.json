@@ -1,0 +1,22 @@
+{
+  "basket_name": "FR+IT+DE+NO+CH+BE+NL+CZ+SK+PL",
+  "basket_countries": [
+    "FR",
+    "IT",
+    "DE",
+    "NO",
+    "CH",
+    "BE",
+    "NL",
+    "CZ",
+    "SK",
+    "PL"
+  ],
+  "source_series_pattern": "output/entsoe_country_csw_series/entsoe_core24_{country}_daily_csw_adj.csv",
+  "adjustment_method": "advanced_csw",
+  "aggregation": "equal_weight_average_level_then_weekly_mean",
+  "output_file": "output\\e3_ip_nowcast\\entsoe_e3_extended_aggregate_weekly.csv",
+  "start_date": "2015-01-04",
+  "end_date": "2025-11-02",
+  "n_weeks": 566
+}

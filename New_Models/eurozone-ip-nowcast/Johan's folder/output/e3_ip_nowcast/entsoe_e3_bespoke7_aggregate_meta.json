@@ -1,0 +1,36 @@
+{
+  "basket_name": "IT+DE+FR+BE+PL+CH+CZ",
+  "basket_countries": [
+    "IT",
+    "DE",
+    "FR",
+    "BE",
+    "PL",
+    "CH",
+    "CZ"
+  ],
+  "source_series_pattern": "output/entsoe_country_csw_series/entsoe_core24_{country}_daily_csw_adj.csv",
+  "input_adjustment_method": "country_bespoke_csw",
+  "weekly_simple_method": "equal_weight_average_level_then_weekly_mean",
+  "weekly_volnorm_method": "equal_weight_average_of_volatility_normalized_country_indexes",
+  "weekly_regressed_method": "OLS monthly fit onto E3 IP level, applied to weekly country panel",
+  "regression": {
+    "n_monthly_obs": 131,
+    "intercept": -36.36919086901512,
+    "coefficients": {
+      "IT": 0.00013383561889764397,
+      "DE": -8.314211384031944e-05,
+      "FR": 5.1151317487545096e-05,
+      "BE": 0.00018118942244283907,
+      "PL": 7.330817949640205e-05,
+      "CH": -5.077335183735394e-05,
+      "CZ": 0.00016378093356515282
+    }
+  },
+  "outputs": {
+    "simple_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_simple_aggregate_weekly.csv",
+    "volnorm_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_volnorm_aggregate_weekly.csv",
+    "regressed_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_regressed_aggregate_weekly.csv"
+  },
+  "n_weeks": 582
+}

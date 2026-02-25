@@ -1,0 +1,53 @@
+{
+  "generated_utc": "2026-02-19T16:57:26.870946+00:00",
+  "inputs": {
+    "country_daily": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_country.csv",
+    "weather_panel": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_core24_weather_daily_panel.csv"
+  },
+  "countries_requested": [
+    "BE",
+    "CH",
+    "CZ",
+    "DE",
+    "FR",
+    "IT",
+    "PL"
+  ],
+  "countries_succeeded": [
+    "BE",
+    "CH",
+    "CZ",
+    "DE",
+    "FR",
+    "IT",
+    "PL"
+  ],
+  "countries_failed": [],
+  "parameters": {
+    "harmonics": 10,
+    "trend_knots": 18,
+    "min_obs": 1000,
+    "model_family": "RidgeCV + robust trim + MSTL residual seasonal cleanup"
+  },
+  "outputs": {
+    "daily_series": {
+      "BE": "output\\entsoe_country_csw_series\\entsoe_core24_be_daily_csw_adj.csv",
+      "CH": "output\\entsoe_country_csw_series\\entsoe_core24_ch_daily_csw_adj.csv",
+      "CZ": "output\\entsoe_country_csw_series\\entsoe_core24_cz_daily_csw_adj.csv",
+      "DE": "output\\entsoe_country_csw_series\\entsoe_core24_de_daily_csw_adj.csv",
+      "FR": "output\\entsoe_country_csw_series\\entsoe_core24_fr_daily_csw_adj.csv",
+      "IT": "output\\entsoe_country_csw_series\\entsoe_core24_it_daily_csw_adj.csv",
+      "PL": "output\\entsoe_country_csw_series\\entsoe_core24_pl_daily_csw_adj.csv"
+    },
+    "weekly_series": {
+      "BE": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_be_weekly_csw_adj.csv",
+      "CH": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_ch_weekly_csw_adj.csv",
+      "CZ": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_cz_weekly_csw_adj.csv",
+      "DE": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_de_weekly_csw_adj.csv",
+      "FR": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_fr_weekly_csw_adj.csv",
+      "IT": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_it_weekly_csw_adj.csv",
+      "PL": "output\\e3_ip_nowcast\\entsoe_country_weekly_csw_series\\entsoe_core24_pl_weekly_csw_adj.csv"
+    },
+    "diagnostics_csv": "output\\e3_ip_nowcast\\entsoe_country_csw_adjustment_diagnostics.csv"
+  }
+}

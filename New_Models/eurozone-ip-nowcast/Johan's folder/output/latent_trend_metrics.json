@@ -1,0 +1,45 @@
+{
+  "qar": {
+    "full": {
+      "n_obs": 876,
+      "correlation": 0.7086493763708908,
+      "rmse": 5.254837616314746
+    },
+    "true_vintage_2018_2024": {
+      "n_obs": 295,
+      "correlation": 0.02319248448010107,
+      "rmse": 4.564154924112953
+    },
+    "2025_onwards": {
+      "n_obs": 59,
+      "correlation": 0.5335687299052514,
+      "rmse": 3.212869538928245
+    }
+  },
+  "mom": {
+    "full": {
+      "n_obs": 867,
+      "correlation": 0.577125313103492,
+      "rmse": 0.5769212283509938
+    },
+    "true_vintage_2018_2024": {
+      "n_obs": 295,
+      "correlation": 0.0972822234867178,
+      "rmse": 0.6019500098449226
+    }
+  },
+  "config": {
+    "regime": "B1",
+    "description": "Ex-post latent trend anticipation",
+    "target_type": "Centered 3-month MA (uses t-1, t, t+1)",
+    "consistency": "Same target definition for training and evaluation",
+    "covid_adjustment": "Linear interpolation in log space",
+    "covid_period": "2020-03-01 to 2021-06-30"
+  },
+  "scaling": {
+    "qar_alpha": 0.0,
+    "qar_slope": 1.0,
+    "mom_alpha": 0.0,
+    "mom_slope": 1.0
+  }
+}

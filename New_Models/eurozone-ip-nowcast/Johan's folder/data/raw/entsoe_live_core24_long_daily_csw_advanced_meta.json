@@ -1,0 +1,78 @@
+{
+  "generated_utc": "2026-02-18T15:50:26.776681+00:00",
+  "inputs": {
+    "daily": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_daily.csv",
+    "meta": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_meta.json",
+    "weather_cache": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_core24_weather_daily_panel.csv"
+  },
+  "output_files": {
+    "adjusted_daily": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_daily_csw_advanced.csv",
+    "chart": "New_Models\\eurozone-ip-nowcast\\output\\entsoe_live_core24_long_daily_csw_advanced.png",
+    "meta": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_core24_long_daily_csw_advanced_meta.json"
+  },
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IT",
+    "LV",
+    "ME",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "weather_fetch_failed_countries": [],
+  "holiday_unsupported_countries": [],
+  "model": {
+    "family": "Ridge regression with time-series CV + robust trimming + MSTL residual seasonal cleanup",
+    "alpha_selected": 146.77992676220674,
+    "n_features": 114,
+    "n_observations": 4067,
+    "n_inliers_after_trim": 4020,
+    "harmonics": 12,
+    "trend_knots": 20,
+    "feature_blocks": {
+      "trend": 22,
+      "calendar": 40,
+      "weather": 52
+    }
+  },
+  "diagnostics": {
+    "r2_full_sample": 0.9752503947865291,
+    "log_resid_sigma": 0.015173023471813304,
+    "autocorr_lag7_raw_log": 0.9088498038829528,
+    "autocorr_lag7_adjusted_log": 0.8345603404944562,
+    "autocorr_lag365_raw_log": 0.6974925956801569,
+    "autocorr_lag365_adjusted_log": 0.29260095681923226,
+    "corr_with_hdd18_raw_log": 0.6977098502748428,
+    "corr_with_hdd18_adjusted_log": 0.0025482477136686485,
+    "corr_with_cdd22_raw_log": -0.2856769930715458,
+    "corr_with_cdd22_adjusted_log": 0.0006074906886974267
+  },
+  "range": {
+    "start_date": "2014-12-31",
+    "end_date": "2026-02-17",
+    "n_days": 4067
+  },
+  "notes": [
+    "Advanced model uses country-weighted holiday intensity and nonlinear distributed-lag weather terms.",
+    "Adjusted series removes estimated calendar + weather components while preserving mean level and non-calendar trend/cycle.",
+    "A final MSTL cleanup removes residual weekly/annual seasonal leftovers after regression adjustment.",
+    "Latest day may still be partial depending on upstream ENTSO-E publication timing."
+  ]
+}

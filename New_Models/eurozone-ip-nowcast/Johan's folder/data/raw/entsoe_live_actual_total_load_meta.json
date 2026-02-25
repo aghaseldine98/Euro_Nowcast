@@ -1,0 +1,436 @@
+{
+  "source": {
+    "api_url": "https://web-api.tp.entsoe.eu/api",
+    "documentType": "A65",
+    "processType": "A16",
+    "description": "Actual Total Load"
+  },
+  "fetched_utc": "2026-02-18T14:38:46.113765+00:00",
+  "request": {
+    "start_date": "2014-01-01",
+    "end_date": "2026-02-18",
+    "countries_requested": [
+      "AL",
+      "AT",
+      "BA",
+      "BE",
+      "BG",
+      "CH",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MD",
+      "ME",
+      "MK",
+      "MT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "RS",
+      "SE",
+      "SI",
+      "SK",
+      "TR",
+      "UA"
+    ],
+    "n_countries_requested": 38,
+    "yearly_windows": 13
+  },
+  "results": {
+    "n_interval_rows": 5794428,
+    "n_daily_country_rows": 135743,
+    "n_daily_total_rows": 4141,
+    "n_countries_with_data": 36,
+    "daily_total_start": "2014-10-19",
+    "daily_total_end": "2026-02-18"
+  },
+  "failures": [
+    {
+      "country": "AL",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YAL-KESH-----5) and interval ."
+    },
+    {
+      "country": "AL",
+      "window_start": "2017-01-01",
+      "window_end": "2017-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YAL-KESH-----5) and interval ."
+    },
+    {
+      "country": "AL",
+      "window_start": "2018-01-01",
+      "window_end": "2018-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YAL-KESH-----5) and interval ."
+    },
+    {
+      "country": "AL",
+      "window_start": "2019-01-01",
+      "window_end": "2019-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YAL-KESH-----5) and interval ."
+    },
+    {
+      "country": "AL",
+      "window_start": "2020-01-01",
+      "window_end": "2020-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YAL-KESH-----5) and interval ."
+    },
+    {
+      "country": "BA",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YBA-JPCC-----D) and interval ."
+    },
+    {
+      "country": "BA",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YBA-JPCC-----D) and interval ."
+    },
+    {
+      "country": "BA",
+      "window_start": "2016-01-01",
+      "window_end": "2016-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YBA-JPCC-----D) and interval ."
+    },
+    {
+      "country": "CY",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YCY-1001A0003J) and interval ."
+    },
+    {
+      "country": "CY",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YCY-1001A0003J) and interval ."
+    },
+    {
+      "country": "GB",
+      "window_start": "2022-01-01",
+      "window_end": "2022-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YGB----------A) and interval ."
+    },
+    {
+      "country": "GB",
+      "window_start": "2023-01-01",
+      "window_end": "2023-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YGB----------A) and interval ."
+    },
+    {
+      "country": "GB",
+      "window_start": "2024-01-01",
+      "window_end": "2024-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YGB----------A) and interval ."
+    },
+    {
+      "country": "GB",
+      "window_start": "2025-01-01",
+      "window_end": "2025-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YGB----------A) and interval ."
+    },
+    {
+      "country": "GB",
+      "window_start": "2026-01-01",
+      "window_end": "2026-02-18",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YGB----------A) and interval ."
+    },
+    {
+      "country": "IE",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A59C) and interval ."
+    },
+    {
+      "country": "IE",
+      "window_start": "2026-01-01",
+      "window_end": "2026-02-18",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A59C) and interval ."
+    },
+    {
+      "country": "LT",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YLT-1001A0008Q) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2016-01-01",
+      "window_end": "2016-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2017-01-01",
+      "window_end": "2017-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2018-01-01",
+      "window_end": "2018-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MD",
+      "window_start": "2019-01-01",
+      "window_end": "2019-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A990) and interval ."
+    },
+    {
+      "country": "MK",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YMK-MEPSO----8) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2016-01-01",
+      "window_end": "2016-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2017-01-01",
+      "window_end": "2017-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2018-01-01",
+      "window_end": "2018-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2019-01-01",
+      "window_end": "2019-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2020-01-01",
+      "window_end": "2020-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2021-01-01",
+      "window_end": "2021-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2022-01-01",
+      "window_end": "2022-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2023-01-01",
+      "window_end": "2023-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2024-01-01",
+      "window_end": "2024-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2025-01-01",
+      "window_end": "2025-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "MT",
+      "window_start": "2026-01-01",
+      "window_end": "2026-02-18",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A93C) and interval ."
+    },
+    {
+      "country": "RO",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YRO-TEL------P) and interval ."
+    },
+    {
+      "country": "RS",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YCS-SERBIATSOV) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2016-01-01",
+      "window_end": "2016-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2017-01-01",
+      "window_end": "2017-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2018-01-01",
+      "window_end": "2018-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2019-01-01",
+      "window_end": "2019-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2020-01-01",
+      "window_end": "2020-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2021-01-01",
+      "window_end": "2021-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2022-01-01",
+      "window_end": "2022-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2023-01-01",
+      "window_end": "2023-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2024-01-01",
+      "window_end": "2024-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2025-01-01",
+      "window_end": "2025-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "TR",
+      "window_start": "2026-01-01",
+      "window_end": "2026-02-18",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YTR-TEIAS----W) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2014-01-01",
+      "window_end": "2014-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2015-01-01",
+      "window_end": "2015-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2016-01-01",
+      "window_end": "2016-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2023-01-01",
+      "window_end": "2023-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2024-01-01",
+      "window_end": "2024-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2025-01-01",
+      "window_end": "2025-12-31",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    },
+    {
+      "country": "UA",
+      "window_start": "2026-01-01",
+      "window_end": "2026-02-18",
+      "reason": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001C--00003F) and interval ."
+    }
+  ],
+  "output_files": {
+    "daily_country": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_country.csv",
+    "daily_aggregate": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_daily_aggregate.csv",
+    "country_coverage": "New_Models\\eurozone-ip-nowcast\\data\\raw\\entsoe_live_actual_total_load_country_coverage.csv",
+    "intervals": null
+  },
+  "notes": [
+    "Daily load is computed as energy sum over interval points: MW * interval_hours => MWh.",
+    "avg_mw_weighted is derived from load_mwh / hours_covered.",
+    "Ragged country coverage is expected; use n_countries_reporting for filtering."
+  ]
+}

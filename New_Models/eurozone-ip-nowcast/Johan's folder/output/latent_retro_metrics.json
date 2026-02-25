@@ -1,0 +1,54 @@
+{
+  "mom": {
+    "training": {
+      "n_obs": 813,
+      "correlation": 0.13255830006514444,
+      "rmse": 0.5387714152620179,
+      "directional_accuracy": 0.5202952029520295
+    },
+    "evaluation": {
+      "n_obs": 59,
+      "correlation": -0.48536279422987855,
+      "rmse": 0.5411026876362531,
+      "directional_accuracy": 0.3389830508474576
+    },
+    "full": {
+      "n_obs": 872,
+      "correlation": 0.11068471093734293,
+      "rmse": 0.5389294685122679,
+      "directional_accuracy": 0.5080275229357798
+    }
+  },
+  "qar": {
+    "training": {
+      "n_obs": 813,
+      "correlation": 0.13983047041193336,
+      "rmse": 3.932084263967191,
+      "directional_accuracy": 0.5043050430504306
+    },
+    "evaluation": {
+      "n_obs": 59,
+      "correlation": -0.10795249189005333,
+      "rmse": 2.899511749309959,
+      "directional_accuracy": 0.6271186440677966
+    },
+    "full": {
+      "n_obs": 872,
+      "correlation": 0.13542420588384826,
+      "rmse": 3.8709173503810876,
+      "directional_accuracy": 0.5126146788990825
+    }
+  },
+  "config": {
+    "train_end": "2024-12-31",
+    "eval_start": "2025-01-01",
+    "covid_excluded": "2020-03-01 to 2021-06-30",
+    "target_type": "retrospective_smoothed"
+  },
+  "scaling": {
+    "mom_alpha": 0.046820279214859525,
+    "mom_slope": 4.213440698236167,
+    "qar_alpha": 0.4194252093066506,
+    "qar_slope": 30.585024427139594
+  }
+}

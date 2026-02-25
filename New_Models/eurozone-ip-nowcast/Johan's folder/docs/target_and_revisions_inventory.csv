@@ -1,0 +1,60 @@
+category,file,model_bundle,description
+target_level,data/raw/EZ_IP.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/DE_IP.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/FR_IP.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/IT_IP.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/ES_IP.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/german_ip_sa.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/france_ip_sa.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/italy_ip_sa.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+target_level,data/raw/spain_ip_sa.csv,best_weekly_mixedfreq;ea6_weekly_mixedfreq;e3_nowcast;ez_qoq_latent,target level series used directly or in target construction
+first_release_target,data/raw/DE_IP_first_release.csv,ez_qoq_latent,first-release target history
+first_release_target,data/raw/ES_IP_first_release.csv,ez_qoq_latent,first-release target history
+first_release_target,data/raw/EZ_IP_first_release.csv,ez_qoq_latent,first-release target history
+revision_matrix,data/raw/vintages/DE_IP_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_full_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_true_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_vintage_2008-2017_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_vintage_2018-2020_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_vintage_2021-2024_vtg.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/DE_IP_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_full_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_true_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_vintage_2008-2017_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_vintage_2018-2020_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_vintage_2021-2024_vtg.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ES_IP_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ESI_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/ESI_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_full_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_true_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_vintage_2008-2017_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_vintage_2018-2020_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_vintage_2021-2024_vtg.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/EZ_IP_vtgfix_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_full_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_true_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_vintage_2008-2017_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_vintage_2018-2020_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_vintage_2021-2024_vtg.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/FR_IP_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_2026-01-19.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_2026-01-20.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_full_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_true_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_vintage_2008-2017_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_vintage_2018-2020_vtgfix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_vintage_2021-2024_vtg.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_matrix,data/raw/vintages/IT_IP_vintage_matrix.csv,e3_nowcast;ez_qoq_latent,historical vintages/revision panel
+revision_database,data/vintages.db,e3_nowcast;ez_qoq_latent,SQLite vintage database used by VintageDB
+revision_database,data/vintage.db,e3_nowcast;ez_qoq_latent,SQLite vintage database used by VintageDB
+revision_database,data/vintagedb,e3_nowcast;ez_qoq_latent,SQLite vintage database used by VintageDB
+revision_database,output/vintages.db,e3_nowcast;ez_qoq_latent,SQLite vintage database used by VintageDB

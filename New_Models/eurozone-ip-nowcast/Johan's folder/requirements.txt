@@ -1,0 +1,13 @@
+﻿pandas
+numpy
+pyyaml
+statsmodels
+scikit-learn
+matplotlib
+seaborn
+openpyxl
+tqdm
+scipy
+pydatastream
+plotly
+requests

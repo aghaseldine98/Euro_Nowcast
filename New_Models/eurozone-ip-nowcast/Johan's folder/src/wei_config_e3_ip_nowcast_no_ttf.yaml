@@ -1,0 +1,321 @@
+﻿paths:
+  raw_dir: data/raw
+  weekly_dir: data/weekly
+  output_dir: output/e3_ip_nowcast_no_ttf
+  logs_dir: logs
+  main_config_path: config.yaml
+
+weekly:
+  week_ending: SUN
+  weekly_agg: mean
+  monthly_agg: mean
+  monthly_observation: release_week
+  monthly_mom_method: mom_diff
+  mom_method: approx_pct
+  interpolation: time
+  panel_start: 2008-01-01
+  use_fixed_params: true
+  fixed_params_path: output/e3_ip_nowcast/fixed_model_params.json
+  zscore:
+    method: full
+    window: 104
+    min_periods: 52
+  factor_controls:
+    coverage_penalty: none
+    inertia_rho: 0.9
+    safety_guard:
+      method: innovation_gain
+      tau: 0.05
+  save_panel: true
+  panel_path: data/weekly/weekly_panel_e3_ip_nowcast.csv
+
+release_lags:
+  enabled: true
+  default_lag_days: 0
+  series:
+    TRUCK_TOLL: 7
+    EURO_INDUSTRIAL_EARNINGS_LEVEL: 0
+    PMI_NEW_ORDERS: 0
+    PMI_FLASH_NEW_ORDERS: -10
+    PMI_OUTPUT: 0
+    ESI: 30
+    DE_IP: 7
+    FR_IP: 7
+    IT_IP: 7
+    ES_IP: 7
+    TTF_GAS: 0
+    GERMAN_WEI: 0
+    GERMAN_GRIDLOAD_V3: 0
+
+index:
+  method: dfm
+  n_factors: 1
+  em_max_iter: 100
+  em_tol: 1e-4
+  dfm:
+    k_factors: 1
+    factor_order: 2
+    error_cov_type: diagonal
+    maxiter: 200
+    min_obs: 6
+
+scaling:
+  use_main_config: true
+  target_series: E3_IP
+  target_transform: qoq_pct
+  sample_start: 2008-01-01
+  sample_end: null
+  align_method: step
+  method: moment
+  factor_monthly_agg: mean
+
+quarterly:
+  window_weeks: 13
+
+weekly_qar:
+  target_definition: qar_pct
+  pmi_mode: change_3m
+  bridge_lags_weeks: [4, 8]
+  bridge_min_train_obs: 52
+  fallback_release_lag_days: 45
+  target_release_lag_days: 0
+
+output:
+  index_path: output/e3_ip_nowcast_no_ttf/weekly_industrial_index.csv
+  plot_path: output/e3_ip_nowcast_no_ttf/weekly_index_vs_ip.png
+  include_contributions: false
+  save_diagnostics: true
+  diagnostics_plot_path: output/e3_ip_nowcast_no_ttf/weekly_transformed_series.png
+  provenance_path: output/e3_ip_nowcast_no_ttf/weekly_provenance.csv
+
+realtime:
+  default_mode: pseudo_realtime
+  backtest_mode: true_realtime
+  on_missing_vintage: raise
+  csv_fallback_series:
+    - TRUCK_TOLL
+    - TTF_GAS
+    - EURO_INDUSTRIAL_EARNINGS_LEVEL
+    - PMI_NEW_ORDERS
+    - PMI_FLASH_NEW_ORDERS
+    - PMI_OUTPUT
+    - ESI
+    - GERMAN_WEI
+    - GERMAN_GRIDLOAD_V3
+
+dashboard:
+  data_path: output/e3_ip_nowcast_no_ttf/weekly_dashboard_data.json
+  metrics_window_months: 12
+  metrics_min_periods: 6
+
+grs_nowcast:
+  model_name: E3_IP_Nowcast
+  target_mode: e3_ip
+  target_transform: qoq_pct
+  pmi_transform: level_50_ma
+  pmi_ma_months: 3
+  pmi_ma_min_periods: 1
+  include_latent: false
+  realtime_mode: pseudo_realtime
+  true_vintage_history: false
+  on_missing_vintage: skip
+  train_end: 2023-12-31
+  eval_start: 2024-01-01
+  history_start: 2008-01-01
+  target_release_lag_days: 45
+  target_output_prefix: e3_ip
+  exclude_series:
+    - DE_IP
+    - FR_IP
+    - IT_IP
+    - ES_IP
+  dashboard_filename: e3_ip_nowcast_dashboard.json
+  raw_filename: e3_ip_qoq_raw.csv
+  latent_filename: e3_ip_qoq_latent.csv
+  raw_dashboard_key: weekly_e3_ip_qoq_raw
+  latent_dashboard_key: weekly_e3_ip_qoq_latent
+  e3_target:
+    use_vintage_ip: false
+    base_index: 100.0
+    target_transform: qoq_pct
+    datastream:
+      env_file: .env
+      username_env: DS_USERNAME
+      password_env: DS_PASSWORD
+    countries:
+      DE:
+        ip_vintage_series: DE_IP
+        ip_datastream:
+          code: BDIPTXC.G
+          filename: de_ip_ds.csv
+          date_from: 1990-01-01
+        value_added:
+          code: BDWD9RBMR
+          filename: de_industrial_va_share.csv
+          date_from: 1990-01-01
+        nominal_gdp:
+          code: BDGDP...B
+          filename: de_nominal_gdp_q.csv
+          date_from: 1990-01-01
+          scale: 1.0
+      FR:
+        ip_vintage_series: FR_IP
+        ip_datastream:
+          code: FROPRI35G
+          filename: fr_ip_ds.csv
+          date_from: 1990-01-01
+        value_added:
+          code: FRWD9RBMR
+          filename: fr_industrial_va_share.csv
+          date_from: 1990-01-01
+        nominal_gdp:
+          code: FRGDP...B
+          filename: fr_nominal_gdp_q.csv
+          date_from: 1990-01-01
+          scale: 0.001
+      IT:
+        ip_vintage_series: IT_IP
+        ip_datastream:
+          code: ITOPRI35G
+          filename: it_ip_ds.csv
+          date_from: 1990-01-01
+        value_added:
+          code: ITWD9RBMR
+          filename: it_industrial_va_share.csv
+          date_from: 1990-01-01
+        nominal_gdp:
+          code: ITGDP...B
+          filename: it_nominal_gdp_q.csv
+          date_from: 1990-01-01
+          scale: 0.001
+
+series:
+  TRUCK_TOLL:
+    file: "tolls_feb.csv"
+    date_col: date
+    value_col: value
+    frequency: daily
+    use: true
+    dayfirst: true
+  TTF_GAS:
+    file: ttf_gas_prices.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    use: false
+    dayfirst: true
+  EURO_INDUSTRIAL_EARNINGS_LEVEL:
+    file: s1side_a12ti_raw.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    grs_transform: qoq_13w_log
+    use: true
+    dayfirst: true
+  PMI_NEW_ORDERS:
+    file: pmi_new_orders.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_diff
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 10.0
+    quarterly_type: diffusion
+    quarterly_include_change: true
+    use: true
+  PMI_FLASH_NEW_ORDERS:
+    file: pmi_flash_new_orders.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_diff
+    monthly_observation: release_week
+    idiosyncratic_variance_multiplier: 10.0
+    quarterly_type: diffusion
+    quarterly_include_change: true
+    use: true
+  PMI_OUTPUT:
+    file: pmi_output.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_diff
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 5.0
+    quarterly_type: diffusion
+    quarterly_include_change: true
+    use: false
+  ESI:
+    file: esi.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_diff
+    weight: 0.7
+    use: false
+  DE_IP:
+    file: german_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_pct
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: false
+  FR_IP:
+    file: france_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_pct
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: false
+  IT_IP:
+    file: italy_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_pct
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: false
+  ES_IP:
+    file: spain_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: mom_pct
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: false
+  GERMAN_WEI:
+    file: german_wei_weekly.csv
+    date_col: date
+    value_col: value
+    frequency: weekly
+    dayfirst: true
+    transform: quarterly_level
+    grs_transform: level
+    use: true
+    use_weekly: true
+    use_quarterly: true
+    quarterly_type: level
+  GERMAN_GRIDLOAD_V3:
+    file: entsoe_opt_basket_bg_de_dk_daily_csw_adj.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    dayfirst: false
+    transform: quarterly_level
+    grs_transform: qoq_13w_log
+    use: true
+    use_weekly: true
+    use_quarterly: true
+    quarterly_type: level
+
+

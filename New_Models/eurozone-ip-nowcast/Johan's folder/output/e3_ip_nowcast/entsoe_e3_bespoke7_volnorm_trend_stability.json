@@ -1,0 +1,57 @@
+{
+  "input": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\output\\e3_ip_nowcast\\entsoe_e3_bespoke7_volnorm_aggregate_weekly.csv",
+  "output": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\output\\e3_ip_nowcast\\entsoe_e3_bespoke7_volnorm_trend_weekly.csv",
+  "method": "MSTL seasonal decomposition + trend/residual blend",
+  "periods": [
+    52
+  ],
+  "robust": true,
+  "residual_weight": 0.15,
+  "formula": "output = trend + residual_weight * remainder ; remainder = original - trend - seasonal",
+  "sample_start": "2015-01-04",
+  "sample_end": "2026-02-22",
+  "metrics_original_level": {
+    "n_obs": 582,
+    "level_std": 2.8319903860063076,
+    "w_w_diff_std": 1.0423632391670412,
+    "w_w_diff_median_abs": 0.6132015244867972,
+    "q13_log_annualized_std": 8.45265737189943,
+    "q13_log_annualized_iqr": 7.518726461920977,
+    "w_w_large_move_count_abs_gt_2std": 25
+  },
+  "metrics_trend_component": {
+    "n_obs": 582,
+    "level_std": 2.322780400054165,
+    "w_w_diff_std": 0.03451613519900958,
+    "w_w_diff_median_abs": 0.017674681889090493,
+    "q13_log_annualized_std": 1.776151568203293,
+    "q13_log_annualized_iqr": 1.830163840232757,
+    "w_w_large_move_count_abs_gt_2std": 47
+  },
+  "metrics_seasonally_adjusted_level": {
+    "n_obs": 582,
+    "level_std": 2.8445610932092618,
+    "w_w_diff_std": 1.0739910247220306,
+    "w_w_diff_median_abs": 0.5230840347726229,
+    "q13_log_annualized_std": 8.56541430164187,
+    "q13_log_annualized_iqr": 6.825655851107015,
+    "w_w_large_move_count_abs_gt_2std": 35
+  },
+  "metrics_output_component": {
+    "n_obs": 582,
+    "level_std": 2.338816401490689,
+    "w_w_diff_std": 0.1649360719011529,
+    "w_w_diff_median_abs": 0.09119819130248175,
+    "q13_log_annualized_std": 2.2298853303526847,
+    "q13_log_annualized_iqr": 2.315337088276692,
+    "w_w_large_move_count_abs_gt_2std": 29
+  },
+  "stability_change": {
+    "w_w_diff_std_ratio_trend_to_original": 0.03311334657829226,
+    "q13_log_annualized_std_ratio_trend_to_original": 0.21012936997872975,
+    "w_w_diff_std_ratio_output_to_original": 0.15823281722113905,
+    "q13_log_annualized_std_ratio_output_to_original": 0.26380879198604,
+    "w_w_diff_std_reduction_pct": 84.1767182778861,
+    "q13_log_annualized_std_reduction_pct": 73.619120801396
+  }
+}

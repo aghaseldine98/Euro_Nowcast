@@ -1,0 +1,218 @@
+﻿paths:
+  raw_dir: data/raw
+  weekly_dir: data/weekly
+  output_dir: output/ez_qar_ablate_elecv3
+  logs_dir: logs
+  main_config_path: config.yaml
+weekly:
+  week_ending: SUN
+  weekly_agg: mean
+  monthly_agg: mean
+  monthly_observation: release_week
+  monthly_mom_method: mom_diff
+  mom_method: approx_pct
+  interpolation: time
+  panel_start: 2008-01-01
+  use_fixed_params: true
+  fixed_params_path: output/fixed_model_params_ez_qar.json
+  zscore:
+    method: full
+    window: 104
+    min_periods: 52
+  factor_controls:
+    coverage_penalty: none
+    inertia_rho: 0.9
+    safety_guard:
+      method: innovation_gain
+      tau: 0.05
+  save_panel: true
+  panel_path: data/weekly/weekly_panel_ez_qar.csv
+release_lags:
+  enabled: true
+  default_lag_days: 0
+  series:
+    TRUCK_TOLL: 7
+    EURO_INDUSTRIAL_EARNINGS_LEVEL: 0
+    PMI_NEW_ORDERS: 0
+    PMI_FLASH_NEW_ORDERS: -10
+    PMI_OUTPUT: 0
+    ESI: 30
+    DE_IP: 7
+    FR_IP: 7
+    IT_IP: 7
+    ES_IP: 7
+    TTF_GAS: 0
+    GERMAN_WEI: 0
+index:
+  method: dfm
+  n_factors: 1
+  em_max_iter: 100
+  em_tol: 1e-4
+  dfm:
+    k_factors: 1
+    factor_order: 2
+    error_cov_type: diagonal
+    maxiter: 200
+    min_obs: 6
+scaling:
+  use_main_config: true
+  target_series: EZ_IP
+  target_transform: qar
+  sample_start: 2008-01-01
+  sample_end: null
+  align_method: step
+  method: moment
+  factor_monthly_agg: mean
+quarterly:
+  window_weeks: 13
+weekly_qar:
+  target_definition: qar_pct
+  pmi_mode: change_3m
+  bridge_lags_weeks:
+  - 4
+  - 8
+  bridge_min_train_obs: 52
+  fallback_release_lag_days: 45
+  target_release_lag_days: 0
+output:
+  index_path: output/ez_qar_ablate_elecv3/weekly_industrial_index.csv
+  plot_path: output/ez_qar_ablate_elecv3/weekly_index_vs_ip.png
+  include_contributions: false
+  save_diagnostics: true
+  diagnostics_plot_path: output/ez_qar_ablate_elecv3/weekly_transformed_series.png
+  provenance_path: output/ez_qar_ablate_elecv3/weekly_provenance.csv
+realtime:
+  default_mode: pseudo_realtime
+  backtest_mode: true_realtime
+  on_missing_vintage: raise
+  csv_fallback_series:
+  - TRUCK_TOLL
+  - TTF_GAS
+  - EURO_INDUSTRIAL_EARNINGS_LEVEL
+  - PMI_NEW_ORDERS
+  - PMI_FLASH_NEW_ORDERS
+  - PMI_OUTPUT
+  - ESI
+  - GERMAN_WEI
+dashboard:
+  data_path: output/ez_qar_ablate_elecv3/weekly_dashboard_data.json
+  metrics_window_months: 12
+  metrics_min_periods: 6
+series:
+  TRUCK_TOLL:
+    file: "tolls_feb.csv"
+    date_col: date
+    value_col: value
+    frequency: daily
+    use: true
+    dayfirst: true
+    transform: qar
+    qar_type: level
+  TTF_GAS:
+    file: ttf_gas_prices.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    use: true
+    dayfirst: true
+    transform: qar
+    qar_type: level
+  EURO_INDUSTRIAL_EARNINGS_LEVEL:
+    file: s1side_a12ti_raw.csv
+    date_col: date
+    value_col: value
+    frequency: daily
+    rolling_window: 22
+    rolling_min_periods: 22
+    use: true
+    dayfirst: true
+    grs_transform: qoq_13w_log
+    transform: qar
+    qar_type: level
+  PMI_NEW_ORDERS:
+    file: pmi_new_orders.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    qar_type: diffusion
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 10.0
+    use: true
+  PMI_FLASH_NEW_ORDERS:
+    file: pmi_flash_new_orders.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    qar_type: diffusion
+    monthly_observation: release_week
+    idiosyncratic_variance_multiplier: 10.0
+    use: true
+  PMI_OUTPUT:
+    file: pmi_output.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    qar_type: diffusion
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 5.0
+    use: false
+  ESI:
+    file: esi.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    qar_type: diffusion
+    weight: 0.7
+    use: false
+  DE_IP:
+    file: german_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: true
+  FR_IP:
+    file: france_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: true
+  IT_IP:
+    file: italy_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: true
+  ES_IP:
+    file: spain_ip_sa.csv
+    date_col: date
+    value_col: value
+    frequency: monthly
+    transform: qar
+    monthly_observation: last_week
+    idiosyncratic_variance_multiplier: 3.0
+    use: true
+  GERMAN_WEI:
+    file: german_electricity_v3_weekly.csv
+    date_col: date
+    value_col: value
+    frequency: weekly
+    transform: qar
+    qar_type: level
+    dayfirst: true
+    use: true
+

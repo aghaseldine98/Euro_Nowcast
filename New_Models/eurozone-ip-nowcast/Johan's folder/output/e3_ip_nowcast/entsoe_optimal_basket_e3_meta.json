@@ -1,0 +1,37 @@
+{
+  "target_file": "output\\e3_ip_nowcast\\e3_ip_index_level.csv",
+  "entsoe_dir": "output\\entsoe_country_csw_series",
+  "train_end": "2023-12",
+  "basket_search_sizes": [
+    1,
+    2,
+    3
+  ],
+  "score_definition": "min(corr_train, corr_oos) on normalized monthly levels (mean=100), with penalty if sign not positive in both windows",
+  "signal_objective": "normalized_level",
+  "best_basket": [
+    "ES",
+    "PL",
+    "SE"
+  ],
+  "best_stats": {
+    "size": 3,
+    "n_full": 131,
+    "n_train": 108,
+    "n_oos": 23,
+    "corr_full": 0.7574992932068789,
+    "corr_train": 0.6941410594371088,
+    "corr_oos": 0.6642419218068144,
+    "score": 0.6642419218068144
+  },
+  "outputs": {
+    "optimal_weekly": "output\\e3_ip_nowcast\\entsoe_optimal_aggregate_weekly.csv",
+    "de_fr_it_weekly": "output\\e3_ip_nowcast\\entsoe_de_fr_it_aggregate_weekly.csv",
+    "e3_extended_weekly": "output\\e3_ip_nowcast\\entsoe_e3_extended_aggregate_weekly.csv",
+    "e3_bespoke7_simple_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_simple_aggregate_weekly.csv",
+    "e3_bespoke7_volnorm_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_volnorm_aggregate_weekly.csv",
+    "e3_bespoke7_regressed_weekly": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_regressed_aggregate_weekly.csv",
+    "e3_bespoke7_meta": "output\\e3_ip_nowcast\\entsoe_e3_bespoke7_aggregate_meta.json",
+    "ranking": "output\\e3_ip_nowcast\\entsoe_optimal_basket_e3_rankings.csv"
+  }
+}

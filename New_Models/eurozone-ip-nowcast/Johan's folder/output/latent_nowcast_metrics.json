@@ -1,0 +1,40 @@
+{
+  "mom": {
+    "full": {
+      "n_obs": 942,
+      "correlation": -0.029556704563434653,
+      "rmse": 1.4495355051380596,
+      "directional_accuracy": 0.5912951167728238
+    },
+    "true_vintage": {
+      "n_obs": 365,
+      "correlation": -0.19610740438253071,
+      "rmse": 2.183287743254444,
+      "directional_accuracy": 0.5123287671232877
+    }
+  },
+  "qar": {
+    "full": {
+      "n_obs": 942,
+      "correlation": -0.01588969985611011,
+      "rmse": 15.103577133447708,
+      "directional_accuracy": 0.6114649681528662
+    },
+    "true_vintage": {
+      "n_obs": 365,
+      "correlation": -0.17943896907282839,
+      "rmse": 22.227628759430083,
+      "directional_accuracy": 0.5671232876712329
+    }
+  },
+  "vintage_window": {
+    "start": "2018-01-01",
+    "end": "2024-12-31"
+  },
+  "scaling": {
+    "mom_alpha": 0.0,
+    "mom_slope": 3.4540354066532495,
+    "qar_alpha": 0.0,
+    "qar_slope": 36.67178049160671
+  }
+}

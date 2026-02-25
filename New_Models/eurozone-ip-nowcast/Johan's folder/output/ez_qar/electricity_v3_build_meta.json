@@ -1,0 +1,39 @@
+{
+  "source": "C:\\Users\\alexa\\Documents\\Euro Data\\Eur_Elec_Load.csv",
+  "output": "C:\\Users\\alexa\\Documents\\Euro Data\\New_Models\\eurozone-ip-nowcast\\data\\raw\\german_electricity_v3_weekly.csv",
+  "start_daily": "2015-02-01",
+  "end_daily": "2025-02-18",
+  "start_weekly": "2015-02-13",
+  "end_weekly": "2025-02-21",
+  "n_daily": 3671,
+  "n_weekly": 524,
+  "weather_cities": [
+    "Berlin",
+    "Hamburg",
+    "Munich",
+    "Cologne",
+    "Frankfurt",
+    "Stuttgart",
+    "Dusseldorf",
+    "Dortmund",
+    "Leipzig",
+    "Hanover",
+    "Bremen",
+    "Nuremberg"
+  ],
+  "weather_weights": {
+    "Berlin": 0.18,
+    "Hamburg": 0.09,
+    "Munich": 0.12,
+    "Cologne": 0.1,
+    "Frankfurt": 0.08,
+    "Stuttgart": 0.07,
+    "Dusseldorf": 0.08,
+    "Dortmund": 0.07,
+    "Leipzig": 0.06,
+    "Hanover": 0.05,
+    "Bremen": 0.05,
+    "Nuremberg": 0.05
+  },
+  "rlm_scale": 71155.3306930357
+}
